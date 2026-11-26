@@ -1,43 +1,29 @@
 ﻿import 'package:flutter/material.dart';
-
 import '../models/expense.dart';
 import 'expense_tile.dart';
 
 class ExpenseList extends StatelessWidget {
   final List<Expense> expenses;
-  final ValueChanged<Expense> onDelete;
+  final ValueChanged<Expense> onTap;
 
   const ExpenseList({
     super.key,
     required this.expenses,
-    required this.onDelete,
+    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    if (expenses.isEmpty) {
+      return const Center(child: Text('No expenses yet'));
+    }
+    return ListView(
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Text(
-            'Recent Expenses',
-            style: Theme.of(context).textTheme.titleMedium,
+        for (final e in expenses)
+          ExpenseTile(
+            expense: e,
+            onTap: () => onTap(e),
           ),
-        ),
-        Expanded(
-          child: expenses.isEmpty
-              ? const Center(child: Text('No expenses yet'))
-              : ListView(
-                  children: [
-                    for (final e in expenses)
-                      ExpenseTile(
-                        expense: e,
-                        onDelete: () => onDelete(e),
-                      ),
-                  ],
-                ),
-        ),
       ],
     );
   }

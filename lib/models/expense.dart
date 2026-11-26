@@ -1,21 +1,15 @@
-// ignore: unused_import
-import 'package:flutter/cupertino.dart';
-
-class Expense {
+﻿class Expense {
   final String title;
   final int amount;
   final String category;
   final DateTime date;
 
-  Expense({
+  const Expense({
     required this.title,
     required this.amount,
     required this.category,
     required this.date,
   });
-
-  @override
-  String toString() => '$title ($category): ${formatIqd(amount)}';
 }
 
 final List<Expense> sampleExpenses = [
@@ -44,72 +38,48 @@ final List<Expense> sampleExpenses = [
     date: DateTime(2026, 10, 9),
   ),
   Expense(
-    title: 'Lunch',
-    amount: 8000,
+    title: 'Groceries',
+    amount: 27500,
     category: 'Food',
-    date: DateTime(2026, 10, 12),
+    date: DateTime(2026, 10, 8),
   ),
   Expense(
-    title: 'Bus ticket',
-    amount: 1500,
+    title: 'Taxi',
+    amount: 6000,
     category: 'Transport',
-    date: DateTime(2026, 10, 12),
+    date: DateTime(2026, 10, 7),
   ),
   Expense(
-    title: 'Internet bill',
-    amount: 35000,
+    title: 'Phone credit',
+    amount: 10000,
     category: 'Bills',
-    date: DateTime(2026, 10, 10),
+    date: DateTime(2026, 10, 5),
   ),
   Expense(
-    title: 'Cinema',
-    amount: 12000,
+    title: 'Football match',
+    amount: 5000,
     category: 'Fun',
-    date: DateTime(2026, 10, 9),
-  ),
-  Expense(
-    title: 'Lunch',
-    amount: 8000,
-    category: 'Food',
-    date: DateTime(2026, 10, 12),
-  ),
-  Expense(
-    title: 'Bus ticket',
-    amount: 1500,
-    category: 'Transport',
-    date: DateTime(2026, 10, 12),
-  ),
-  Expense(
-    title: 'Internet bill',
-    amount: 35000,
-    category: 'Bills',
-    date: DateTime(2026, 10, 10),
-  ),
-  Expense(
-    title: 'Cinema',
-    amount: 12000,
-    category: 'Fun',
-    date: DateTime(2026, 10, 9),
+    date: DateTime(2026, 10, 4),
   ),
 ];
 
 int totalOf(List<Expense> expenses) {
-  int total = 0;
+  var sum = 0;
   for (final e in expenses) {
-    total += e.amount;
+    sum += e.amount;
   }
-  return total;
+  return sum;
 }
 
 String formatIqd(int amount) {
-  final digits = amount.toString();
-  String result = ' ';
-  for (int i = 0; i < digits.length; i++) {
-    final left = digits.length - i;
-    if (i > 0 && left % 3 == 0) {
-      result += ',';
-    }
-    result += digits[i];
+  final s = amount.toString();
+  final buf = StringBuffer();
+  for (var i = 0; i < s.length; i++) {
+    if (i > 0 && (s.length - i) % 3 == 0) buf.write(',');
+    buf.write(s[i]);
   }
-  return 'IQD $result';
+  return 'IQD $buf';
 }
+
+// DateTime(2026, 10, 12) -> '12/10/2026'
+String formatDate(DateTime d) => '${d.day}/${d.month}/${d.year}';

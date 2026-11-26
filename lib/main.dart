@@ -1,13 +1,10 @@
 ﻿import 'package:flutter/material.dart';
-
+import 'screens/about_screen.dart';
 import 'screens/home_screen.dart';
 import 'theme/app_theme.dart';
 
-void main() {
-  runApp(const SpendWiseApp());
-}
+void main() => runApp(const SpendWiseApp());
 
-// Stateful: it remembers whether the app is in light or dark mode.
 class SpendWiseApp extends StatefulWidget {
   const SpendWiseApp({super.key});
 
@@ -20,9 +17,8 @@ class _SpendWiseAppState extends State<SpendWiseApp> {
 
   void _toggleTheme() {
     setState(() {
-      _themeMode = _themeMode == ThemeMode.light
-          ? ThemeMode.dark
-          : ThemeMode.light;
+      _themeMode =
+          _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
     });
   }
 
@@ -38,6 +34,9 @@ class _SpendWiseAppState extends State<SpendWiseApp> {
         isDark: _themeMode == ThemeMode.dark,
         onToggleTheme: _toggleTheme,
       ),
+      routes: {
+        '/about': (context) => const AboutScreen(),
+      },
     );
   }
 }

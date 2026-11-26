@@ -3,6 +3,7 @@ import '../models/expense.dart';
 import '../widgets/category_chips.dart';
 import '../widgets/expense_list.dart';
 import '../widgets/summary_card.dart';
+import 'expense_details_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final bool isDark;
@@ -19,11 +20,11 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // The state of this screen:
+  // The state of this screen (Week 5):
   final List<Expense> _expenses = [...sampleExpenses];
   String _category = 'All';
 
-  // Only the expenses of the selected category.
+  // Only the expenses of the selected category (Week 5).
   List<Expense> _filtered() {
     if (_category == 'All') return _expenses;
     final result = <Expense>[];
@@ -59,6 +60,19 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  // Opens the details screen and waits until the user comes back (Week 6).
+  Future<void> _openDetails(Expense expense) async {
+    final deleted = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ExpenseDetailsScreen(expense: expense),
+      ),
+    );
+    if (deleted == true) {
+      _deleteExpense(expense);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final visible = _filtered();
@@ -69,13 +83,19 @@ class _HomeScreenState extends State<HomeScreen> {
     );
     final list = ExpenseList(
       expenses: visible,
-      onDelete: _deleteExpense,
+      onTap: _openDetails,
     );
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('SpendWise'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            onPressed: () {
+              Navigator.pushNamed(context, '/about');
+            },
+          ),
           IconButton(
             icon: Icon(
               widget.isDark ? Icons.light_mode : Icons.dark_mode,
@@ -91,7 +111,6 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [card, chips, Expanded(child: list)],
             );
           }
-
           return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
